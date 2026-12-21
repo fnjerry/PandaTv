@@ -161,10 +161,11 @@ test('release requires all eight nonempty packages and hashes the exact bytes', 
   const [windows, linuxAppImage, linuxDeb, macArm64, macX64, tv, android, ios] = names;
   assert.equal(android, 'Panda-Android-2.3.4.apk');
   assert.equal(ios, 'Panda-iOS-7.8.9-unsigned.ipa');
-  assert.equal(linuxAppImage, 'Panda-1.2.3-linux-x86_64.AppImage');
-  assert.equal(linuxDeb, 'Panda-1.2.3-linux-amd64.deb');
-  assert.equal(macArm64, 'Panda-1.2.3-mac-arm64.dmg');
-  assert.equal(macX64, 'Panda-1.2.3-mac-x64.dmg');
+  assert.equal(windows, 'GOTVBOX-1.2.3-Setup.exe');
+  assert.equal(linuxAppImage, 'GOTVBOX-1.2.3-linux-x86_64.AppImage');
+  assert.equal(linuxDeb, 'GOTVBOX-1.2.3-linux-amd64.deb');
+  assert.equal(macArm64, 'GOTVBOX-1.2.3-mac-arm64.dmg');
+  assert.equal(macX64, 'GOTVBOX-1.2.3-mac-x64.dmg');
   for (const name of [windows, linuxAppImage, linuxDeb, macArm64, macX64, tv, android]) writeFileSync(join(directory, name), 'abc');
   assert.throws(() => checksums(directory, values), /unsigned iOS IPA/);
   const wrongIos = join(directory, 'Panda-iOS-7.8.8-unsigned.ipa');

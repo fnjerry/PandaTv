@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkVersions, readVersions, syncVersions } from './versions.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const desktopName = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).build.productName;
 const versionPattern = /^\d+\.\d+\.\d+$/;
 
 export function metadata(directory, tag = '') {
@@ -102,11 +103,11 @@ export function cleanSigning(directory, target = 'tv') {
 
 export function packageNames(values, signed = true) {
   return [
-    `Panda-${values.desktop_version}-Setup.exe`,
-    `Panda-${values.desktop_version}-linux-x86_64.AppImage`,
-    `Panda-${values.desktop_version}-linux-amd64.deb`,
-    `Panda-${values.desktop_version}-mac-arm64.dmg`,
-    `Panda-${values.desktop_version}-mac-x64.dmg`,
+    `${desktopName}-${values.desktop_version}-Setup.exe`,
+    `${desktopName}-${values.desktop_version}-linux-x86_64.AppImage`,
+    `${desktopName}-${values.desktop_version}-linux-amd64.deb`,
+    `${desktopName}-${values.desktop_version}-mac-arm64.dmg`,
+    `${desktopName}-${values.desktop_version}-mac-x64.dmg`,
     `Panda-TV-${values.tv_version}${signed ? '' : '-unsigned'}.apk`,
     `Panda-Android-${values.android_version}${signed ? '' : '-unsigned'}.apk`,
     `Panda-iOS-${values.ios_version}-unsigned.ipa`,
@@ -176,7 +177,7 @@ function main(command) {
       cleanSigning(root, 'android');
       break;
     case 'collect-windows': {
-      const name = `Panda-${values.desktop_version}-Setup.exe`;
+      const name = `${desktopName}-${values.desktop_version}-Setup.exe`;
       mkdirSync(output, { recursive: true });
       copyFileSync(join(root, 'release', name), join(output, name));
       console.log(`Collected ${name}`);
@@ -185,20 +186,20 @@ function main(command) {
     case 'collect-linux': {
       mkdirSync(output, { recursive: true });
       const appImageCandidates = [
-        `Panda-${values.desktop_version}-linux-x86_64.AppImage`,
-        `Panda-${values.desktop_version}-linux-x64.AppImage`,
+        `${desktopName}-${values.desktop_version}-linux-x86_64.AppImage`,
+        `${desktopName}-${values.desktop_version}-linux-x64.AppImage`,
       ];
       const debCandidates = [
-        `Panda-${values.desktop_version}-linux-amd64.deb`,
-        `Panda-${values.desktop_version}-linux-x64.deb`,
+        `${desktopName}-${values.desktop_version}-linux-amd64.deb`,
+        `${desktopName}-${values.desktop_version}-linux-x64.deb`,
       ];
       const appImageSrc = appImageCandidates.find(c => existsSync(join(root, 'release', c)));
       if (!appImageSrc) throw new Error(`Missing Linux AppImage package in release/ (${appImageCandidates.join(', ')})`);
-      const appImageTarget = `Panda-${values.desktop_version}-linux-x86_64.AppImage`;
+      const appImageTarget = `${desktopName}-${values.desktop_version}-linux-x86_64.AppImage`;
       copyFileSync(join(root, 'release', appImageSrc), join(output, appImageTarget));
       const debSrc = debCandidates.find(c => existsSync(join(root, 'release', c)));
       if (!debSrc) throw new Error(`Missing Linux deb package in release/ (${debCandidates.join(', ')})`);
-      const debTarget = `Panda-${values.desktop_version}-linux-amd64.deb`;
+      const debTarget = `${desktopName}-${values.desktop_version}-linux-amd64.deb`;
       copyFileSync(join(root, 'release', debSrc), join(output, debTarget));
       console.log(`Collected ${appImageTarget}, ${debTarget}`);
       break;
@@ -207,10 +208,10 @@ function main(command) {
       mkdirSync(output, { recursive: true });
       const archFilter = process.env.PANDA_MAC_ARCH;
       const targets = archFilter
-        ? [`Panda-${values.desktop_version}-mac-${archFilter}.dmg`]
+        ? [`${desktopName}-${values.desktop_version}-mac-${archFilter}.dmg`]
         : [
-            `Panda-${values.desktop_version}-mac-arm64.dmg`,
-            `Panda-${values.desktop_version}-mac-x64.dmg`,
+            `${desktopName}-${values.desktop_version}-mac-arm64.dmg`,
+            `${desktopName}-${values.desktop_version}-mac-x64.dmg`,
           ];
       for (const name of targets) {
         copyFileSync(join(root, 'release', name), join(output, name));
