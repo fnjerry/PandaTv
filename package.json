@@ -2,7 +2,7 @@
   "name": "panda-desktop",
   "version": "1.2.17",
   "private": true,
-  "description": "Panda 影视桌面应用",
+  "description": "GOTVBOX 影视桌面应用",
   "author": "Panda",
   "main": "out/main/index.js",
   "engines": {
@@ -45,7 +45,7 @@
   },
   "build": {
     "appId": "com.panda.desktop",
-    "productName": "Panda",
+    "productName": "GOTVBOX",
     "directories": {
       "output": "release",
       "buildResources": "resources"
@@ -74,7 +74,7 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "differentialPackage": false,
-      "artifactName": "Panda-${version}-Setup.${ext}"
+      "artifactName": "GOTVBOX-${version}-Setup.${ext}"
     },
     "mac": {
       "category": "public.app-category.entertainment",
@@ -89,10 +89,10 @@
           ]
         }
       ],
-      "artifactName": "Panda-${version}-mac-${arch}.${ext}"
+      "artifactName": "GOTVBOX-${version}-mac-${arch}.${ext}"
     },
     "dmg": {
-      "title": "Panda ${version}",
+      "title": "GOTVBOX ${version}",
       "format": "ULFO",
       "sign": false,
       "writeUpdateInfo": false
@@ -103,10 +103,10 @@
       "maintainer": "Panda",
       "desktop": {
         "entry": {
-          "Name": "Panda",
-          "Comment": "Panda 影视桌面应用",
+          "Name": "GOTVBOX",
+          "Comment": "GOTVBOX 影视桌面应用",
           "Categories": "AudioVideo;Video;",
-          "StartupWMClass": "Panda"
+          "StartupWMClass": "GOTVBOX"
         }
       },
       "target": [
@@ -123,7 +123,7 @@
           ]
         }
       ],
-      "artifactName": "Panda-${version}-linux-${arch}.${ext}"
+      "artifactName": "GOTVBOX-${version}-linux-${arch}.${ext}"
     }
   },
   "dependencies": {

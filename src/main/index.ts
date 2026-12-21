@@ -24,7 +24,7 @@ import { checkUpdate, cleanupUpdateCache, downloadUpdate, launchUpdateInstaller,
 import type { DesktopPlatform } from '../shared/api'
 
 if (process.env.PANDA_USER_DATA_DIR) app.setPath('userData', resolve(process.env.PANDA_USER_DATA_DIR))
-app.setName('Panda')
+app.setName('GOTVBOX')
 // Development must not resolve taskbar icons through an installed app's shortcut.
 if (process.platform === 'win32') app.setAppUserModelId(app.isPackaged ? 'com.panda.desktop' : 'com.panda.desktop.dev')
 

@@ -1,8 +1,12 @@
 <div align="center">
 
-<img src="resources/app-icon.png" width="96" height="96" alt="Panda 应用图标" />
+<img src="resources/app-icon.png" width="96" height="96" alt="GOTVBOX 应用图标" />
 
-# Panda
+# GOTVBOX
+
+基于 [7788dev/PandaTv](https://github.com/7788dev/PandaTv) 的非官方定制版。fnjerry 于 2026-12-21 修改名称和图标，保留原作者署名及许可证。
+
+[查看定制构建](https://github.com/fnjerry/PandaTv/actions/workflows/ci.yml) · 下方下载链接及镜像发行包均为原版。
 
 **开源跨平台影音播放器**
 
