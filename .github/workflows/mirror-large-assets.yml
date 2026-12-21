@@ -155,7 +155,8 @@ jobs:
                       print('UPLOAD_NOT_CONFIRMED', tag, a['name'], flush=True)
                   os.remove(fn)
           print('DONE mirrored=%d skipped=%d' % (done, skipped), flush=True)
-          if not cap and not offset:/n              actual = {r["tag_name"]: {(a["name"],a["size"]) for a in assets_of(r) if a["state"] == "uploaded"} for r in fork}
+          if not cap and not offset:
+              actual = {r["tag_name"]: {(a["name"],a["size"]) for a in assets_of(r) if a["state"] == "uploaded"} for r in fork}
               missing = sum((a["name"],a["size"]) not in actual.get(r["tag_name"],set()) for r in upstream for a in r["assets"])
               print("VERIFY",expected,missing)
               if missing: raise SystemExit(1)
