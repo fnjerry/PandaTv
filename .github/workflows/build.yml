@@ -575,7 +575,7 @@ jobs:
           cat .tmp/apk-signature.txt
           grep -F 'Verified using v1 scheme (JAR signing): true' .tmp/apk-signature.txt
           grep -F 'Verified using v2 scheme (APK Signature Scheme v2): true' .tmp/apk-signature.txt
-          grep -Fi 'certificate SHA-256 digest: d49e8eaee47712b2dac54444ef627d53fd2bf302ddc67ecdcbd3d8d695073fcd' .tmp/apk-signature.txt
+          grep -Fi 'certificate SHA-256 digest: ce89c0655738b874e880df8618f364a8a8c79e937d47289c4cebc78b6e5a8fae' .tmp/apk-signature.txt
       - name: Collect TV APK
         run: node scripts/ci-release.mjs collect-tv
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -668,6 +668,7 @@ jobs:
         run: |
           "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --verbose --print-certs android/app/build/outputs/apk/release/app-release.apk > .tmp/android-apk-signature.txt
           cat .tmp/android-apk-signature.txt
+          grep -Fi 'certificate SHA-256 digest: a3114485fcd8892289b6a6865d1780bdda01f3deacb98d9ad6015ab273bdeb1e' .tmp/android-apk-signature.txt
           grep -F 'Verified using v2 scheme (APK Signature Scheme v2): true' .tmp/android-apk-signature.txt
       - name: Collect Android Mobile APK
         run: node scripts/ci-release.mjs collect-android

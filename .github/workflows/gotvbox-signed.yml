@@ -1,0 +1,40 @@
+name: GOTVBOX signed APKs
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'android/**'
+      - 'tv/**'
+      - 'src/**'
+      - 'resources/**'
+      - 'scripts/**'
+      - 'versions.json'
+      - 'package*.json'
+      - '.github/workflows/gotvbox-signed.yml'
+      - '.github/workflows/build.yml'
+permissions:
+  contents: read
+concurrency:
+  group: gotvbox-signed-master
+  cancel-in-progress: false
+jobs:
+  signed:
+    if: github.repository == 'fnjerry/PandaTv' && github.ref == 'refs/heads/master' && github.actor == 'fnjerry'
+    uses: ./.github/workflows/build.yml
+    with:
+      run-desktop: false
+      run-ios: false
+      run-tv: true
+      run-android: true
+      signed-tv: true
+      signed-android: true
+    secrets:
+      TV_KEYSTORE_BASE64: ${{ secrets.TV_KEYSTORE_BASE64 }}
+      TV_STORE_PASSWORD: ${{ secrets.TV_STORE_PASSWORD }}
+      TV_KEY_ALIAS: ${{ secrets.TV_KEY_ALIAS }}
+      TV_KEY_PASSWORD: ${{ secrets.TV_KEY_PASSWORD }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
