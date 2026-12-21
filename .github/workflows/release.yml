@@ -81,8 +81,9 @@ jobs:
           FORCE_REBUILD_ANDROID: ${{ inputs.rebuild-android }}
           FORCE_REBUILD_IOS: ${{ inputs.rebuild-ios }}
         run: |
-          TV_NAME="Panda-TV-${TV_VERSION}.apk"
-          ANDROID_NAME="Panda-Android-${ANDROID_VERSION}.apk"
+          PRODUCT_NAME=$(node -p "require('./package.json').build.productName")
+          TV_NAME="${PRODUCT_NAME}-TV-${TV_VERSION}.apk"
+          ANDROID_NAME="${PRODUCT_NAME}-Android-${ANDROID_VERSION}.apk"
           IPA_NAME="Panda-iOS-${IOS_VERSION}-unsigned.ipa"
           echo "tv_asset=${TV_NAME}" >> "$GITHUB_OUTPUT"
           echo "android_asset=${ANDROID_NAME}" >> "$GITHUB_OUTPUT"

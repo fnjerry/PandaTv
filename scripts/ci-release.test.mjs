@@ -159,7 +159,11 @@ test('release requires all eight nonempty packages and hashes the exact bytes', 
   const values = { desktop_version: '1.2.3', tv_version: '4.5.6', android_version: '2.3.4', ios_version: '7.8.9' };
   const names = packageNames(values);
   const [windows, linuxAppImage, linuxDeb, macArm64, macX64, tv, android, ios] = names;
-  assert.equal(android, 'Panda-Android-2.3.4.apk');
+  assert.equal(tv, 'GOTVBOX-TV-4.5.6.apk');
+  assert.equal(android, 'GOTVBOX-Android-2.3.4.apk');
+  assert.deepEqual(packageNames(values, false).slice(5, 7), [
+    'GOTVBOX-TV-4.5.6-unsigned.apk', 'GOTVBOX-Android-2.3.4-unsigned.apk',
+  ]);
   assert.equal(ios, 'Panda-iOS-7.8.9-unsigned.ipa');
   assert.equal(windows, 'GOTVBOX-1.2.3-Setup.exe');
   assert.equal(linuxAppImage, 'GOTVBOX-1.2.3-linux-x86_64.AppImage');
