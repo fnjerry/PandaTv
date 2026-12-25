@@ -10,8 +10,8 @@ import { extra } from '../copy.extra'
 import { list, row } from './data/normalize'
 import { getText, openPublic, validatePublicUrl } from './playback/network'
 
-export const RELEASE_PAGE = 'https://github.com/7788dev/PandaTv/releases'
-const RELEASES_API = 'https://api.github.com/repos/7788dev/PandaTv/releases'
+export const RELEASE_PAGE = 'https://github.com/fnjerry/PandaTv/releases'
+const RELEASES_API = 'https://api.github.com/repos/fnjerry/PandaTv/releases'
 export const DOWNLOAD_PREFIXES = [
   'https://gh-proxy.org/',
   'https://hk.gh-proxy.com/',
@@ -23,11 +23,11 @@ export const DOWNLOAD_PREFIXES = [
 const PAGE_SIZE = 30
 const releaseTag = /^[a-z0-9][a-z0-9._-]{0,127}$/i
 
-const WIN_INSTALLER = /^Panda-(\d{1,6}\.\d{1,6}\.\d{1,6})-Setup\.exe$/
-const MAC_DMG = /^Panda-(\d{1,6}\.\d{1,6}\.\d{1,6})-mac-(arm64|x64|universal)\.dmg$/
-const LINUX_APPIMAGE = /^Panda-(\d{1,6}\.\d{1,6}\.\d{1,6})-linux-(x86_64|x64|arm64)\.AppImage$/
-const LINUX_DEB = /^Panda-(\d{1,6}\.\d{1,6}\.\d{1,6})-linux-(x64|amd64|arm64)\.deb$/
-const ANY_DESKTOP_INSTALLER = /^Panda-\d{1,6}\.\d{1,6}\.\d{1,6}-(?:Setup\.exe|mac-(?:arm64|x64|universal)\.dmg|linux-(?:x86_64|x64|amd64|arm64)\.(?:AppImage|deb))$/
+const WIN_INSTALLER = /^GOTVBOX-(\d{1,6}\.\d{1,6}\.\d{1,6})-Setup\.exe$/
+const MAC_DMG = /^GOTVBOX-(\d{1,6}\.\d{1,6}\.\d{1,6})-mac-(arm64|x64|universal)\.dmg$/
+const LINUX_APPIMAGE = /^GOTVBOX-(\d{1,6}\.\d{1,6}\.\d{1,6})-linux-(x86_64|x64|arm64)\.AppImage$/
+const LINUX_DEB = /^GOTVBOX-(\d{1,6}\.\d{1,6}\.\d{1,6})-linux-(x64|amd64|arm64)\.deb$/
+const ANY_DESKTOP_INSTALLER = /^GOTVBOX-\d{1,6}\.\d{1,6}\.\d{1,6}-(?:Setup\.exe|mac-(?:arm64|x64|universal)\.dmg|linux-(?:x86_64|x64|amd64|arm64)\.(?:AppImage|deb))$/
 
 export interface UpdateAsset {
   name: string

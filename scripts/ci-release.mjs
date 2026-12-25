@@ -110,7 +110,7 @@ export function packageNames(values, signed = true) {
     `${productName}-${values.desktop_version}-mac-x64.dmg`,
     `${productName}-TV-${values.tv_version}${signed ? '' : '-unsigned'}.apk`,
     `${productName}-Android-${values.android_version}${signed ? '' : '-unsigned'}.apk`,
-    `Panda-iOS-${values.ios_version}-unsigned.ipa`,
+    `${productName}-iOS-${values.ios_version}-unsigned.ipa`,
   ];
 }
 

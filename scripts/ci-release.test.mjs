@@ -164,7 +164,7 @@ test('release requires all eight nonempty packages and hashes the exact bytes', 
   assert.deepEqual(packageNames(values, false).slice(5, 7), [
     'GOTVBOX-TV-4.5.6-unsigned.apk', 'GOTVBOX-Android-2.3.4-unsigned.apk',
   ]);
-  assert.equal(ios, 'Panda-iOS-7.8.9-unsigned.ipa');
+  assert.equal(ios, 'GOTVBOX-iOS-7.8.9-unsigned.ipa');
   assert.equal(windows, 'GOTVBOX-1.2.3-Setup.exe');
   assert.equal(linuxAppImage, 'GOTVBOX-1.2.3-linux-x86_64.AppImage');
   assert.equal(linuxDeb, 'GOTVBOX-1.2.3-linux-amd64.deb');
@@ -172,7 +172,7 @@ test('release requires all eight nonempty packages and hashes the exact bytes', 
   assert.equal(macX64, 'GOTVBOX-1.2.3-mac-x64.dmg');
   for (const name of [windows, linuxAppImage, linuxDeb, macArm64, macX64, tv, android]) writeFileSync(join(directory, name), 'abc');
   assert.throws(() => checksums(directory, values), /unsigned iOS IPA/);
-  const wrongIos = join(directory, 'Panda-iOS-7.8.8-unsigned.ipa');
+  const wrongIos = join(directory, 'GOTVBOX-iOS-7.8.8-unsigned.ipa');
   writeFileSync(wrongIos, 'hello');
   assert.throws(() => checksums(directory, values), /unsigned iOS IPA/);
   rmSync(wrongIos);

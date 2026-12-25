@@ -8,7 +8,7 @@ import type { AppNotice, MobilePlatform, UpdateDownloadProgress } from '../src/s
 const SHA_A = 'a'.repeat(64)
 const SHA_B = 'b'.repeat(64)
 
-function jsonUpstream(data: unknown, url = 'https://api.github.com/repos/7788dev/PandaTv/releases?per_page=30&page=1', status = 200): ProxyFetchResult {
+function jsonUpstream(data: unknown, url = 'https://api.github.com/repos/fnjerry/PandaTv/releases?per_page=30&page=1', status = 200): ProxyFetchResult {
   const text = JSON.stringify(data)
   return {
     status,
@@ -68,11 +68,11 @@ describe('mobile update helpers', () => {
   })
 
   it('matches platform-specific release artifact names', () => {
-    expect(matchMobileAssetVersion('Panda-Android-1.2.2.apk', 'android')).toBe('1.2.2')
-    expect(matchMobileAssetVersion('Panda-TV-1.2.2.apk', 'android')).toBeUndefined()
-    expect(matchMobileAssetVersion('Panda-iOS-1.2.2-unsigned.ipa', 'ios')).toBe('1.2.2')
-    expect(matchMobileAssetVersion('Panda-iOS-1.2.2-unsigned.ipa', 'ipados')).toBe('1.2.2')
-    expect(matchMobileAssetVersion('Panda-iPad-1.1.3-unsigned.ipa', 'ipados')).toBeUndefined()
+    expect(matchMobileAssetVersion('GOTVBOX-Android-1.2.2.apk', 'android')).toBe('1.2.2')
+    expect(matchMobileAssetVersion('GOTVBOX-TV-1.2.2.apk', 'android')).toBeUndefined()
+    expect(matchMobileAssetVersion('GOTVBOX-iOS-1.2.2-unsigned.ipa', 'ios')).toBe('1.2.2')
+    expect(matchMobileAssetVersion('GOTVBOX-iOS-1.2.2-unsigned.ipa', 'ipados')).toBe('1.2.2')
+    expect(matchMobileAssetVersion('GOTVBOX-iPad-1.1.3-unsigned.ipa', 'ipados')).toBeUndefined()
   })
 })
 
@@ -83,34 +83,34 @@ describe('createMobileUpdater', () => {
         tag_name: 'v1.2.3-rc1',
         draft: false,
         prerelease: true,
-        html_url: 'https://github.com/7788dev/PandaTv/releases/tag/v1.2.3-rc1',
+        html_url: 'https://github.com/fnjerry/PandaTv/releases/tag/v1.2.3-rc1',
         assets: [{
-          name: 'Panda-Android-1.2.3.apk',
+          name: 'GOTVBOX-Android-1.2.3.apk',
           state: 'uploaded',
           size: 5_000_000,
           digest: `sha256:${SHA_B}`,
-          browser_download_url: 'https://github.com/7788dev/PandaTv/releases/download/v1.2.3-rc1/Panda-Android-1.2.3.apk',
+          browser_download_url: 'https://github.com/fnjerry/PandaTv/releases/download/v1.2.3-rc1/GOTVBOX-Android-1.2.3.apk',
         }],
       },
       {
         tag_name: 'v1.2.2',
         draft: false,
         prerelease: false,
-        html_url: 'https://github.com/7788dev/PandaTv/releases/tag/v1.2.2',
+        html_url: 'https://github.com/fnjerry/PandaTv/releases/tag/v1.2.2',
         assets: [
           {
-            name: 'Panda-Android-1.2.2.apk',
+            name: 'GOTVBOX-Android-1.2.2.apk',
             state: 'uploaded',
             size: 4_000_000,
             digest: `sha256:${SHA_A}`,
-            browser_download_url: 'https://github.com/7788dev/PandaTv/releases/download/v1.2.2/Panda-Android-1.2.2.apk',
+            browser_download_url: 'https://github.com/fnjerry/PandaTv/releases/download/v1.2.2/GOTVBOX-Android-1.2.2.apk',
           },
           {
-            name: 'Panda-iOS-1.2.2-unsigned.ipa',
+            name: 'GOTVBOX-iOS-1.2.2-unsigned.ipa',
             state: 'uploaded',
             size: 3_000_000,
             digest: `sha256:${SHA_B}`,
-            browser_download_url: 'https://github.com/7788dev/PandaTv/releases/download/v1.2.2/Panda-iOS-1.2.2-unsigned.ipa',
+            browser_download_url: 'https://github.com/fnjerry/PandaTv/releases/download/v1.2.2/GOTVBOX-iOS-1.2.2-unsigned.ipa',
           },
         ],
       },
@@ -122,8 +122,8 @@ describe('createMobileUpdater', () => {
       if (url.endsWith('/__panda/update/download')) {
         const body = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>
         expect(body).toEqual({
-          name: 'Panda-Android-1.2.2.apk',
-          url: 'https://github.com/7788dev/PandaTv/releases/download/v1.2.2/Panda-Android-1.2.2.apk',
+          name: 'GOTVBOX-Android-1.2.2.apk',
+          url: 'https://github.com/fnjerry/PandaTv/releases/download/v1.2.2/GOTVBOX-Android-1.2.2.apk',
           size: 4_000_000,
           sha256: SHA_A,
         })
@@ -174,7 +174,7 @@ describe('createMobileUpdater', () => {
     expect(notices).toEqual([])
 
     await updater.openReleases()
-    expect(openUrl).toHaveBeenCalledWith('https://github.com/7788dev/PandaTv/releases/tag/v1.2.2')
+    expect(openUrl).toHaveBeenCalledWith('https://github.com/fnjerry/PandaTv/releases/tag/v1.2.2')
   })
 
   it('emits permission guidance notice when Android requires unknown-source approval', async () => {
@@ -183,13 +183,13 @@ describe('createMobileUpdater', () => {
         tag_name: 'v1.2.2',
         draft: false,
         prerelease: false,
-        html_url: 'https://github.com/7788dev/PandaTv/releases/tag/v1.2.2',
+        html_url: 'https://github.com/fnjerry/PandaTv/releases/tag/v1.2.2',
         assets: [{
-          name: 'Panda-Android-1.2.2.apk',
+          name: 'GOTVBOX-Android-1.2.2.apk',
           state: 'uploaded',
           size: 1_000_000,
           digest: `sha256:${SHA_A}`,
-          browser_download_url: 'https://github.com/7788dev/PandaTv/releases/download/v1.2.2/Panda-Android-1.2.2.apk',
+          browser_download_url: 'https://github.com/fnjerry/PandaTv/releases/download/v1.2.2/GOTVBOX-Android-1.2.2.apk',
         }],
       },
     ]))
@@ -227,13 +227,13 @@ describe('createMobileUpdater', () => {
         tag_name: 'v1.2.2',
         draft: false,
         prerelease: false,
-        html_url: 'https://github.com/7788dev/PandaTv/releases/tag/v1.2.2',
+        html_url: 'https://github.com/fnjerry/PandaTv/releases/tag/v1.2.2',
         assets: [{
-          name: 'Panda-iOS-1.2.2-unsigned.ipa',
+          name: 'GOTVBOX-iOS-1.2.2-unsigned.ipa',
           state: 'uploaded',
           size: 3_500_000,
           digest: `sha256:${SHA_B}`,
-          browser_download_url: 'https://github.com/7788dev/PandaTv/releases/download/v1.2.2/Panda-iOS-1.2.2-unsigned.ipa',
+          browser_download_url: 'https://github.com/fnjerry/PandaTv/releases/download/v1.2.2/GOTVBOX-iOS-1.2.2-unsigned.ipa',
         }],
       },
     ]))
@@ -259,7 +259,7 @@ describe('createMobileUpdater', () => {
     const ready = await updater.downloadUpdate()
     expect(ready).toBe(false)
     expect(openUrl).toHaveBeenCalledWith(
-      'https://github.com/7788dev/PandaTv/releases/download/v1.2.2/Panda-iOS-1.2.2-unsigned.ipa',
+      'https://github.com/fnjerry/PandaTv/releases/download/v1.2.2/GOTVBOX-iOS-1.2.2-unsigned.ipa',
     )
     expect(localFetch).not.toHaveBeenCalled()
   })
@@ -270,13 +270,13 @@ describe('createMobileUpdater', () => {
         tag_name: 'v1.2.2',
         draft: false,
         prerelease: false,
-        html_url: 'https://github.com/7788dev/PandaTv/releases/tag/v1.2.2',
+        html_url: 'https://github.com/fnjerry/PandaTv/releases/tag/v1.2.2',
         assets: [{
-          name: 'Panda-Android-1.2.2.apk',
+          name: 'GOTVBOX-Android-1.2.2.apk',
           state: 'uploaded',
           size: 4_000_000,
           digest: `sha256:${SHA_A}`,
-          browser_download_url: 'https://evil.example.com/Panda-Android-1.2.2.apk',
+          browser_download_url: 'https://evil.example.com/GOTVBOX-Android-1.2.2.apk',
         }],
       },
     ])

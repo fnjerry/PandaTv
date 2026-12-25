@@ -2,15 +2,15 @@ import { extra } from '../copy.extra'
 import type { AppNotice, MobilePlatform, UpdateDownloadProgress, UpdateResult } from '../shared/api'
 import { getNativeConfigSync, nativeAction, proxyFetch, type NativeHostConfig, type ProxyFetchOptions, type ProxyFetchResult } from './native-bridge'
 
-export const RELEASES_PAGE = 'https://github.com/7788dev/PandaTv/releases/latest'
-const REPOSITORY = 'https://github.com/7788dev/PandaTv'
-const RELEASES_API = 'https://api.github.com/repos/7788dev/PandaTv/releases'
+export const RELEASES_PAGE = 'https://github.com/fnjerry/PandaTv/releases/latest'
+const REPOSITORY = 'https://github.com/fnjerry/PandaTv'
+const RELEASES_API = 'https://api.github.com/repos/fnjerry/PandaTv/releases'
 const RELEASES_API_ORIGIN = 'https://api.github.com'
 const PAGE_SIZE = 30
 const MAX_PAGES = 5
 const RELEASE_TAG = /^[a-z0-9][a-z0-9._-]{0,127}$/i
-const ANDROID_APK = /^Panda-Android-(\d{1,6}\.\d{1,6}\.\d{1,6})\.apk$/
-const IOS_IPA = /^Panda-iOS-(\d{1,6}\.\d{1,6}\.\d{1,6})-unsigned\.ipa$/
+const ANDROID_APK = /^GOTVBOX-Android-(\d{1,6}\.\d{1,6}\.\d{1,6})\.apk$/
+const IOS_IPA = /^GOTVBOX-iOS-(\d{1,6}\.\d{1,6}\.\d{1,6})-unsigned\.ipa$/
 const ASSET_DIGEST = /^sha256:([0-9a-f]{64})$/
 const POLL_INTERVAL_MS = 150
 const MAX_DOWNLOAD_POLL_MS = 10 * 60 * 1000
@@ -139,7 +139,7 @@ export function createMobileUpdater(deps: MobileUpdaterDeps = {}): MobileUpdater
     const url = `${RELEASES_API}?per_page=${PAGE_SIZE}&page=${page}`
     const headers = {
       Accept: 'application/vnd.github+json',
-      'User-Agent': `PandaMobile/${version}`,
+      'User-Agent': `GOTVBOXMobile/${version}`,
     }
     let lastError: unknown
     for (let attempt = 0; attempt < 2; attempt++) {

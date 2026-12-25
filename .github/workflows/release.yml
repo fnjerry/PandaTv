@@ -84,7 +84,7 @@ jobs:
           PRODUCT_NAME=$(node -p "require('./package.json').build.productName")
           TV_NAME="${PRODUCT_NAME}-TV-${TV_VERSION}.apk"
           ANDROID_NAME="${PRODUCT_NAME}-Android-${ANDROID_VERSION}.apk"
-          IPA_NAME="Panda-iOS-${IOS_VERSION}-unsigned.ipa"
+          IPA_NAME="${PRODUCT_NAME}-iOS-${IOS_VERSION}-unsigned.ipa"
           echo "tv_asset=${TV_NAME}" >> "$GITHUB_OUTPUT"
           echo "android_asset=${ANDROID_NAME}" >> "$GITHUB_OUTPUT"
           echo "ios_asset=${IPA_NAME}" >> "$GITHUB_OUTPUT"
@@ -264,10 +264,11 @@ jobs:
       - name: Publish complete release
         shell: bash
         run: |
+          PRODUCT_NAME=$(node -p "require('./package.json').build.productName")
           if gh release view "$RELEASE_TAG" --json isDraft > .tmp/release.json 2>/dev/null; then
             node -e "if (!JSON.parse(require('fs').readFileSync('.tmp/release.json')).isDraft) { console.error('Refusing to overwrite an already published release'); process.exit(1); }"
           else
-            gh release create "$RELEASE_TAG" --verify-tag --draft --title "Panda $RELEASE_TAG" --generate-notes
+            gh release create "$RELEASE_TAG" --verify-tag --draft --title "$PRODUCT_NAME $RELEASE_TAG" --generate-notes
           fi
           gh release upload "$RELEASE_TAG" .tmp/ci-dist/* --clobber
           gh release edit "$RELEASE_TAG" --draft=false

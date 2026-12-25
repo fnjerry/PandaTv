@@ -14,8 +14,8 @@ data class TvUpdateAsset(val name: String, val url: String, val size: Long, val 
 data class TvRelease(val version: String, val page: String, val asset: TvUpdateAsset? = null)
 
 object TvUpdates {
-    private const val REPOSITORY = "https://github.com/7788dev/PandaTv"
-    private const val RELEASES = "https://api.github.com/repos/7788dev/PandaTv/releases"
+    private const val REPOSITORY = "https://github.com/fnjerry/PandaTv"
+    private const val RELEASES = "https://api.github.com/repos/fnjerry/PandaTv/releases"
     internal val downloadPrefixes = listOf(
         "https://gh-proxy.org/",
         "https://hk.gh-proxy.com/",
@@ -25,7 +25,7 @@ object TvUpdates {
         "",
     )
     private const val PAGE_SIZE = 30
-    private val apk = Regex("""^Panda-TV-(\d{1,6}\.\d{1,6}\.\d{1,6})\.apk$""")
+    private val apk = Regex("""^GOTVBOX-TV-(\d{1,6}\.\d{1,6}\.\d{1,6})\.apk$""")
     private val releaseTag = Regex("[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}")
     private val assetDigest = Regex("sha256:([0-9a-f]{64})")
 

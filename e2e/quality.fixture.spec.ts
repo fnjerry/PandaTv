@@ -125,10 +125,10 @@ test('settings checks and downloads the published platform installer through the
   const { app, page, network, dir } = desktop
   const isWin = process.platform === 'win32'
   const expectedAsset = isWin
-    ? 'Panda-9.9.0-Setup.exe'
+    ? 'GOTVBOX-9.9.0-Setup.exe'
     : process.platform === 'darwin'
-      ? `Panda-9.9.0-mac-${process.arch === 'arm64' ? 'arm64' : 'x64'}.dmg`
-      : (!process.env.APPIMAGE && existsSync('/usr/bin/dpkg') ? 'Panda-9.9.0-linux-amd64.deb' : 'Panda-9.9.0-linux-x86_64.AppImage')
+      ? `GOTVBOX-9.9.0-mac-${process.arch === 'arm64' ? 'arm64' : 'x64'}.dmg`
+      : (!process.env.APPIMAGE && existsSync('/usr/bin/dpkg') ? 'GOTVBOX-9.9.0-linux-amd64.deb' : 'GOTVBOX-9.9.0-linux-x86_64.AppImage')
   const destination = join(dir, 'user-data', 'updates', expectedAsset)
   await page.locator('a[href="#/settings"]').click()
   await page.getByRole('button', { name: t.settings.checkUpdate }).click()

@@ -11,14 +11,14 @@ export type NetworkCall = { host: string; path: string; q?: string; start?: stri
 const installer = Buffer.from('Panda update download fixture\n')
 const installerVersion = '9.9.0'
 const installerNames = [
-  `Panda-${installerVersion}-Setup.exe`,
-  `Panda-${installerVersion}-mac-arm64.dmg`,
-  `Panda-${installerVersion}-mac-x64.dmg`,
-  `Panda-${installerVersion}-linux-x86_64.AppImage`,
-  `Panda-${installerVersion}-linux-amd64.deb`,
+  `GOTVBOX-${installerVersion}-Setup.exe`,
+  `GOTVBOX-${installerVersion}-mac-arm64.dmg`,
+  `GOTVBOX-${installerVersion}-mac-x64.dmg`,
+  `GOTVBOX-${installerVersion}-linux-x86_64.AppImage`,
+  `GOTVBOX-${installerVersion}-linux-amd64.deb`,
 ]
 const installerUrls = new Map(installerNames.map(name => [
-  `https://github.com/7788dev/PandaTv/releases/download/v${installerVersion}/${name}`,
+  `https://github.com/fnjerry/PandaTv/releases/download/v${installerVersion}/${name}`,
   name,
 ]))
 export const fixtureSourceRules = {
@@ -59,23 +59,23 @@ export async function qualityNetwork() {
     const record: NetworkCall = { host, path: url.pathname, q: url.searchParams.get('q') ?? url.searchParams.get('wd') ?? undefined,
       start: url.searchParams.get('start') ?? undefined, range: req.headers.range, status: 200 }
     calls.push(record)
-    if (host === 'cdn.jsdelivr.net' && url.pathname === '/gh/7788dev/PandaTv@master/resources/play-sources.json') {
+    if (host === 'cdn.jsdelivr.net' && url.pathname === '/gh/fnjerry/PandaTv@master/resources/play-sources.json') {
       json(res, fixtureSourceRules)
       return
     }
-    if (host === 'cdn.jsdelivr.net' && url.pathname === '/gh/7788dev/PandaTv@master/resources/drpy/official-routes.json') {
+    if (host === 'cdn.jsdelivr.net' && url.pathname === '/gh/fnjerry/PandaTv@master/resources/drpy/official-routes.json') {
       json(res, { ...drpyRules, version: drpyRules.version + 1 })
       return
     }
-    if (host === 'api.github.com' && url.pathname === '/repos/7788dev/PandaTv/releases') {
+    if (host === 'api.github.com' && url.pathname === '/repos/fnjerry/PandaTv/releases') {
       const digest = `sha256:${createHash('sha256').update(installer).digest('hex')}`
       json(res, [{ draft: false, prerelease: false, tag_name: `v${installerVersion}`, assets: [
-        { name: 'Panda-TV-8.0.0.apk', state: 'uploaded', size: 100 },
+        { name: 'GOTVBOX-TV-8.0.0.apk', state: 'uploaded', size: 100 },
         ...installerNames.map(name => ({
           name,
           state: 'uploaded',
           size: installer.length,
-          browser_download_url: `https://github.com/7788dev/PandaTv/releases/download/v${installerVersion}/${name}`,
+          browser_download_url: `https://github.com/fnjerry/PandaTv/releases/download/v${installerVersion}/${name}`,
           digest,
         })),
       ] }])

@@ -245,27 +245,27 @@ class HomeAndUpdatesTest {
     }
 
     @Test fun updateUsesTheSignedTvAssetFromPublishedStableReleases() {
-        val origin = "https://github.com/7788dev/PandaTv/releases/download/v3.0.1/"
+        val origin = "https://github.com/fnjerry/PandaTv/releases/download/v3.0.1/"
         val digest = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         fun release(name: String, draft: Boolean = false, pre: Boolean = false, url: String = origin + name) = mapOf("draft" to draft,
-            "prerelease" to pre, "html_url" to "https://github.com/7788dev/PandaTv/releases/tag/v3.0.1",
+            "prerelease" to pre, "html_url" to "https://github.com/fnjerry/PandaTv/releases/tag/v3.0.1",
             "tag_name" to "v3.0.1", "assets" to listOf(mapOf("state" to "uploaded", "name" to name, "size" to 5000,
                 "browser_download_url" to url, "digest" to "sha256:$digest")))
-        val rows = listOf(release("Panda-3.0.1-Setup.exe"), release("Panda-TV-5.0.0.apk", draft = true),
-            release("Panda-TV-3.0.0.apk", pre = true), release("Panda-TV-2.0.0-unsigned.apk"),
-            release("Panda-TV-1.0.9.apk"), release("Panda-TV-1.0.15.apk"))
+        val rows = listOf(release("Panda-3.0.1-Setup.exe"), release("GOTVBOX-TV-5.0.0.apk", draft = true),
+            release("GOTVBOX-TV-3.0.0.apk", pre = true), release("GOTVBOX-TV-2.0.0-unsigned.apk"),
+            release("GOTVBOX-TV-1.0.9.apk"), release("GOTVBOX-TV-1.0.15.apk"))
         val latest = requireNotNull(TvUpdates.latest { Json.stringify(rows) })
         assertEquals("1.0.15", latest.version)
-        assertEquals(TvUpdateAsset("Panda-TV-1.0.15.apk", origin + "Panda-TV-1.0.15.apk", 5000, digest), latest.asset)
+        assertEquals(TvUpdateAsset("GOTVBOX-TV-1.0.15.apk", origin + "GOTVBOX-TV-1.0.15.apk", 5000, digest), latest.asset)
         assertTrue(TvUpdates.compareVersions(latest.version, "1.0.9") > 0)
-        assertNull(TvUpdates.latest { Json.stringify(listOf(release("Panda-TV-1.0.15.apk", url = "https://example.org/apk"))) }?.asset)
+        assertNull(TvUpdates.latest { Json.stringify(listOf(release("GOTVBOX-TV-1.0.15.apk", url = "https://example.org/apk"))) }?.asset)
         assertNull(TvUpdates.latest { "[]" })
         assertTrue(runCatching { TvUpdates.latest { "{}" } }.isFailure)
     }
 
     @Test fun updateFallsBackFromUnavailableMirrorToTheOfficialApk() = runBlocking {
-        val name = "Panda-TV-1.0.15.apk"
-        val origin = "https://github.com/7788dev/PandaTv/releases/download/v1.1.5/$name"
+        val name = "GOTVBOX-TV-1.0.15.apk"
+        val origin = "https://github.com/fnjerry/PandaTv/releases/download/v1.1.5/$name"
         val digest = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         val directory = temporaryFolder.newFolder()
         val calls = mutableListOf<String>()
@@ -285,7 +285,7 @@ class HomeAndUpdatesTest {
         assertEquals("abc", apk.readText())
 
         // Reuses previously verified APK without hitting network again, and removes stale APK/part files.
-        java.io.File(directory, "Panda-TV-1.0.9.apk").writeText("stale")
+        java.io.File(directory, "GOTVBOX-TV-1.0.9.apk").writeText("stale")
         java.io.File(directory, "panda-update-old.part").writeText("partial")
         java.io.File(directory, "keep.txt").writeText("unrelated")
         val secondCalls = mutableListOf<String>()
