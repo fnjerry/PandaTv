@@ -39,7 +39,7 @@ class RemoteSourceRulesTest {
         val calls = AtomicInteger()
         val online = RemoteSourceRules(scope, cache, fetch = {
             assertEquals("cdn.jsdelivr.net", URI(it).host)
-            assertEquals("/gh/fnjerry/PandaTv@master/resources/play-sources.json", URI(it).path)
+            assertEquals("/gh/7788dev/PandaTv@master/resources/play-sources.json", URI(it).path)
             calls.incrementAndGet()
             manifest
         })
